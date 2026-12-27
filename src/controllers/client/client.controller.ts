@@ -88,6 +88,11 @@ export class ClientController {
                         sessionId: worker.sessionId,
                         name: worker.clientName,
                         payoutMode: worker.payoutMode,
+                        // Shortened subscribe agent ("bitaxe", "pm", …), null
+                        // for a history-only row whose client row is purged.
+                        // Lets a consumer tell rented hashrate ("pm") from a
+                        // physical device without a second lookup.
+                        userAgent: worker.userAgent ?? null,
                         bestDifficulty: bestDifficulty.toFixed(2),
                         hashRate: Number.isFinite(accountingHashRate) && accountingHashRate > 0
                             ? accountingHashRate

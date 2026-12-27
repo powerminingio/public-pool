@@ -440,6 +440,7 @@ describe('ClientController', () => {
     expect(response.workers[0]).toMatchObject({
       sessionId: 'dde6b045',
       name: 'o122',
+      userAgent: null,
       bestDifficulty: '1728643.00',
       live: false,
     });
@@ -454,6 +455,7 @@ describe('ClientController', () => {
         sessionId: 'sess0001',
         clientName: 'rig',
         payoutMode: 'solo',
+        userAgent: 'pm',
         bestDifficulty: 4096,
         hashRate: 0,
         startTime: '2026-08-10T00:00:00.000Z',
@@ -490,6 +492,7 @@ describe('ClientController', () => {
     expect(response.workers[0]).toMatchObject({
       sessionId: 'sess0001',
       name: 'rig',
+      userAgent: 'pm',
       bestDifficulty: '4096.00',
       hashRate: 5_000_000_000_000,
       hashRate1h: 4_000_000_000_000,
